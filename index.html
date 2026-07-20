@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 🤍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #080307;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px;
+            width: 100%;
+            max-width: 450px;
+            min-height: 100vh;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        /* Screen 1: Aesthetic Dark Romantic */
+        #screen1 {
+            background: radial-gradient(circle at center, #2e0821 0%, #0d040a 70%, #050104 100%);
+        }
+
+        .heart-icon {
+            font-size: 55px;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 15px #f72585);
+            animation: pulse 1.6s infinite alternate;
+        }
+
+        .btn-main {
+            background: linear-gradient(135deg, #f72585, #b5179e);
+            color: #ffffff;
+            border: none;
+            padding: 14px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(247, 37, 133, 0.5);
+            transition: all 0.3s ease;
+            margin-top: 25px;
+        }
+
+        .btn-main:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px rgba(247, 37, 133, 0.8);
+        }
+
+        /* Screen 2: Locked Screen */
+        #screen2 {
+            background: radial-gradient(circle at center, #200517 0%, #0a0207 80%, #000000 100%);
+        }
+
+        .lock-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(247, 37, 133, 0.3);
+            padding: 35px 25px;
+            border-radius: 24px;
+            width: 100%;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7);
+        }
+
+        .password-input {
+            width: 85%;
+            padding: 12px 15px;
+            margin: 20px 0 10px 0;
+            border-radius: 12px;
+            border: 1.5px solid #f72585;
+            background: rgba(0, 0, 0, 0.6);
+            color: #ffb3c6;
+            text-align: center;
+            font-size: 20px;
+            letter-spacing: 4px;
+            outline: none;
+            box-shadow: inset 0 0 10px rgba(247, 37, 133, 0.2);
+        }
+
+        .error-msg {
+            color: #ff4d6d;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Screen 3: Letter Page (Blackpink Soft Aesthetic) */
+        #screen3 {
+            background: linear-gradient(180deg, #180312 0%, #2b0820 50%, #0c0209 100%);
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+
+        .bp-tag {
+            background: rgba(247, 37, 133, 0.15);
+            border: 1px solid #f72585;
+            color: #ff85a1;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: bold;
+            box-shadow: 0 0 12px rgba(247, 37, 133, 0.3);
+        }
+
+        .letter-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 182, 193, 0.25);
+            border-radius: 24px;
+            padding: 30px 22px;
+            text-align: left;
+            line-height: 1.8;
+            font-size: 15px;
+            color: #ffe6f0;
+            box-shadow: 0 15px 40px rgba(247, 37, 133, 0.25);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.15); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="screen1" class="screen active">
+        <div class="heart-icon">💖</div>
+        <h2 style="font-weight: 400; font-size: 21px; color: #ffb3c6;">something for you pls click here ✨</h2>
+        <button class="btn-main" onclick="goToScreen(2)">Click Here 💌</button>
+    </div>
+
+    <div id="screen2" class="screen">
+        <div class="lock-card">
+            <div style="font-size: 45px; margin-bottom: 10px;">🔒</div>
+            <h3 style="color: #ff85a1; font-weight: 500; font-size: 18px;">opss that page is locked</h3>
+            <p style="font-size: 13px; color: #d0c0ce; margin-top: 6px;">pls enter the password, maybe password is someone's birthday ig 😉</p>
+            
+            <input type="password" id="passInput" class="password-input" placeholder="••••">
+            <br>
+            <button class="btn-main" onclick="checkPassword()">Unlock 🔑</button>
+            <div id="errorMsg" class="error-msg">Wrong password! Try again 💔</div>
+        </div>
+    </div>
+
+    <div id="screen3" class="screen">
+        <div class="bp-tag">🖤💖 JENNIE & LISA VIBES</div>
+        <div class="letter-card">
+            <p>heyyy… i miss you so much yk?🥹🤍</p>
+            <br>
+            <p>ajke pura din tai kemon jani mood ruin chilo… wc dekhte boshsilam but honestly kono moja lagtachilo na, just bcz amr team final e nai.😭tar upor baba hera amr shamne bosha chilo, tai iccha thakleo tmr sathe properly kotha bolte parini. shob milaia din ta ektu off chilo.🫠</p>
+            <br>
+            <p>and i’m sorry jodi ajke ektu dry lage thaki ba tmk enough time dite na pari. i never wanted to make you feel ignored.</p>
+            <br>
+            <p>just wanted to tell you… i really missed you today. like genuinely.🤍</p>
+            <br>
+            <p>love youuu so muchhh. take care of yourself for me, okay?🫶🏻🤍</p>
+        </div>
+    </div>
+
+    <script>
+        function goToScreen(screenNumber) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + screenNumber).classList.add('active');
+        }
+
+        function checkPassword() {
+            const input = document.getElementById('passInput').value.trim();
+            if (input === '0911') {
+                goToScreen(3);
+            } else {
+                document.getElementById('errorMsg').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
